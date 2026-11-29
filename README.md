@@ -1,4 +1,4 @@
-# Enterprise Study Studio 2.5.1
+# Enterprise Study Studio 2.6.0
 
 A Year 12 Enterprise Computing study website for HSC 2027. This lightweight package retains every interactive study feature while keeping large source documents outside the Git upload.
 
@@ -37,6 +37,14 @@ All 25 teaching modules are linked across the relevant days. The full exercise l
 
 Completed Enterprise checkboxes from the previous version remain completed. Learned notes, spreadsheet work, quiz results, booklets and mock attempts are also retained. The original 18-day checklist remains separately archived. Progress backups include the current plan; restoring an earlier backup adds the current timetable without treating old day numbers as completed new tasks.
 
+## Write your own notes
+
+Open **Notebook → My notes**. Write a title (optional) and your explanation, formula, worked example or reminder. Choose **General**, **Specific topic**, or **Important points to remember**. Specific topic offers all 25 Enterprise teaching modules.
+
+Press **Save note** to add the entry to the notebook. Your unfinished draft is kept on this browser as you type, including its category and selected topic. Saved notes can be edited, recategorised, searched, filtered and exported as text. The full progress backup includes personal notes, categories and drafts. There is no automatic cross-device sync.
+
+The existing mistake log is now under **Notebook → Mistake log**. Quiz errors and previous entries remain there, and practice links still lead directly to it. Booklet highlights and saved passages remain in **Booklets**.
+
 ## Highlight notes and make booklets
 
 - Open any of the 25 Learn & revise modules, a cheat-sheet section, or one of the seven graph guides.
@@ -58,7 +66,7 @@ Booklets are saved on this browser only. They do not sync between devices. Clear
 - Four original 80-minute, 40-mark mocks: Section A 24 marks, Section B 16 marks, with datasets, charts, dashboard evidence, saved responses and self-marking guides.
 - A full 17-section cheat sheet, seven graph guides, 12 chart-selection cases, 21 Part A justification prompts, 24 teacher activity-family guides and links to all 16 spreadsheet tutorial lessons.
 - A Booklet 2 companion with 23 mapped sections, 11 note modules, 23 written prompts, chart/outlier experiments, an OLAP explorer and forecast-error practice.
-- A dashboard decision lab, mistake log, dark mode, searchable notes and progress backup/restore.
+- A dashboard decision lab, Notebook with personal notes and mistake log, dark mode, searchable notes and progress backup/restore.
 - The teacher's small dashboard workbook and template, the glossary, practice CSV and printable cheat sheet.
 
 The broader Intelligent Systems and Enterprise Project topics do not have dedicated courses here. This version focuses on the first Data Science and Visualisation assessment.

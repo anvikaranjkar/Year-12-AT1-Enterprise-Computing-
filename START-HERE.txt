@@ -1,4 +1,4 @@
-ENTERPRISE STUDY STUDIO 2.5.1
+ENTERPRISE STUDY STUDIO 2.6.0
 
 This is the small upload package with highlighting and saved booklets.
 All included files are under 100 KB. Large original PDFs/screenshots open
@@ -35,3 +35,9 @@ Open Seven-day plan: 28 November to 4 December 2026.
 Study Enterprise for 90–120 minutes a day, with daily tasks, workbook
 links and two full mocks. Completed Enterprise tasks and saved booklets
 remain compatible.
+
+PERSONAL NOTEBOOK
+Open Notebook > My notes to write your own notes. Choose General, a
+specific Enterprise topic, or Important points to remember. Drafts and
+saved notes are included in your progress backup. Your existing mistake
+log is in Notebook > Mistake log.
