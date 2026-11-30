@@ -16,7 +16,7 @@ Latest-Enterprise-Study or the parent Enterprise computing folder.
 Those full offline copies still contain the large source documents.
 
 In Vercel: import the new GitHub repository, Framework Other, Build Command
-empty, Output Directory . if required. No secrets or API keys are needed.
+empty, Output Directory . if required. For optional cloud saving, follow SUPABASE-SETUP.md and use only a public publishable key in the browser configuration.
 
 SEVEN-DAY ENTERPRISE PLAN
 Open Seven-day plan: 28 November to 4 December 2026.

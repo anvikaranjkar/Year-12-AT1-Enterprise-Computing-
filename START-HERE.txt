@@ -1,4 +1,4 @@
-ENTERPRISE STUDY STUDIO 2.6.0
+ENTERPRISE STUDY STUDIO 3.0.0
 
 This is the small upload package with highlighting and saved booklets.
 All included files are under 100 KB. Large original PDFs/screenshots open
@@ -25,8 +25,9 @@ Save whole note keeps a complete text copy. Open Booklets in the sidebar
 to create collections, annotate, search, move items, export and print.
 
 Before changing your study URL, use Resources > Export progress backup.
-Highlights and booklets are included in that backup. They are saved on
-this browser only, so keep a backup to protect them or move devices.
+Highlights and booklets are included in that backup. They save on this
+device first and sync across devices after Supabase setup and sign-in.
+Keep progress exports as an extra backup.
 
 The site is prepared for deployment, not already deployed to your account.
 
@@ -41,3 +42,12 @@ Open Notebook > My notes to write your own notes. Choose General, a
 specific Enterprise topic, or Important points to remember. Drafts and
 saved notes are included in your progress backup. Your existing mistake
 log is in Notebook > Mistake log.
+
+SUPABASE CLOUD SAVING
+Your project ID is set to scdcscznhoxgotrwzhln. To enable cloud saves:
+1. Run supabase-setup.sql in your Supabase SQL Editor.
+2. Paste your publishable key into supabase-config.js.
+3. Enable Email Auth and set the production Site URL / Redirect URL.
+4. Deploy, open Account & sync, sign in and choose your starting copy.
+Read SUPABASE-SETUP.md for complete instructions. Offline study still works.
+The live project has not been connected from this workspace.

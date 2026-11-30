@@ -1,8 +1,8 @@
 {
   "name": "enterprise-study-studio",
-  "version": "2.6.0",
+  "version": "3.0.0",
   "private": true,
   "scripts": {
-    "test": "node engine-tests.cjs && node lab-tests.cjs && node booklet-tests.cjs && node exam-focus-tests.cjs && node exam-coach-tests.cjs && node statistics-tests.cjs && node saved-booklets-tests.cjs && node study-week-tests.cjs && node personal-notes-tests.cjs"
+    "test": "node engine-tests.cjs && node lab-tests.cjs && node booklet-tests.cjs && node exam-focus-tests.cjs && node exam-coach-tests.cjs && node statistics-tests.cjs && node saved-booklets-tests.cjs && node study-week-tests.cjs && node personal-notes-tests.cjs && node cloud-sync-tests.cjs"
   }
 }

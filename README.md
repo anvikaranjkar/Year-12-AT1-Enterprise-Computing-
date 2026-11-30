@@ -1,4 +1,4 @@
-# Enterprise Study Studio 2.6.0
+# Enterprise Study Studio 3.0.0
 
 A Year 12 Enterprise Computing study website for HSC 2027. This lightweight package retains every interactive study feature while keeping large source documents outside the Git upload.
 
@@ -10,10 +10,18 @@ For GitHub and Vercel:
 
 1. Extract the ZIP and upload the **files inside it** to your GitHub repository. Include subfolders. `index.html`, `app.js` and `vercel.json` must be at the repository root.
 2. Do not upload the ZIP itself or the older full source-material folder. GitHub does not unpack ZIPs into websites.
-3. Import the repository in Vercel. Choose **Other**, leave the build command empty, and use `.` as the output directory if an override is needed. No database, dependencies, environment variables or API keys are required.
+3. Import the repository in Vercel. Choose **Other**, leave the build command empty, and use `.` as the output directory if an override is needed. Offline study needs no account. Optional Supabase cloud saving needs the included SQL setup and your public project key; no server environment variables or npm installation are required.
 4. Open the deployed site and check Learn & revise, Booklets and Spreadsheet lab.
 
-This package is prepared for deployment. It has not been pushed to your GitHub repository or deployed to your Vercel account.
+This package is prepared for deployment. It has not been pushed to your GitHub repository or deployed to your Vercel account. For cloud saving, complete SUPABASE-SETUP.md before expecting a live connection.
+
+## Supabase cloud saving
+
+This version supports project `scdcscznhoxgotrwzhln`. Open **SUPABASE-SETUP.md** for the full instructions. Run **supabase-setup.sql**, add your **publishable key** to **supabase-config.js**, enable Email Auth and set the production Site URL/Redirect URL, then deploy and sign in through **Account & sync**.
+
+The key is deliberately blank because only the project ID was provided. You can alternatively paste the public key into Account & sync on each browser. This integration has not been connected to the live database from this workspace.
+
+Existing offline work stays available. On the first sign-in to an account with no saved cloud row, choose whether to upload the device copy or start fresh. Notes, drafts, categories, booklets, highlights, spreadsheet work, responses and progress are included. Separate account caches, version-checked writes and explicit conflict choices protect against silent replacement by an older device. Sign-in tokens/passwords are not part of exported progress backups.
 
 ## Your seven-day Enterprise timetable
 
@@ -41,7 +49,7 @@ Completed Enterprise checkboxes from the previous version remain completed. Lear
 
 Open **Notebook → My notes**. Write a title (optional) and your explanation, formula, worked example or reminder. Choose **General**, **Specific topic**, or **Important points to remember**. Specific topic offers all 25 Enterprise teaching modules.
 
-Press **Save note** to add the entry to the notebook. Your unfinished draft is kept on this browser as you type, including its category and selected topic. Saved notes can be edited, recategorised, searched, filtered and exported as text. The full progress backup includes personal notes, categories and drafts. There is no automatic cross-device sync.
+Press **Save note** to add the entry to the notebook. Your unfinished draft is kept on this browser as you type, including its category and selected topic. Saved notes can be edited, recategorised, searched, filtered and exported as text. The full progress backup includes personal notes, categories and drafts. After Supabase setup and sign-in, these also sync to your account across devices.
 
 The existing mistake log is now under **Notebook → Mistake log**. Quiz errors and previous entries remain there, and practice links still lead directly to it. Booklet highlights and saved passages remain in **Booklets**.
 
@@ -56,7 +64,7 @@ The existing mistake log is now under **Notebook → Mistake log**. Quiz errors 
 
 Highlights are also shown when you revisit the source lesson. Saving the same passage twice into one booklet does not make duplicates. The same passage can be saved in different booklets. If a future content update changes the exact passage, its saved text remains in your booklet; the site will not highlight unrelated text at the old position.
 
-Booklets are saved on this browser only. They do not sync between devices. Clearing browser data can erase them. Keep progress backups somewhere you control.
+Booklets are saved on this browser only. They sync between devices after Supabase setup and sign-in. Clearing browser data can erase them. Keep progress backups somewhere you control.
 
 ## Included study material
 
@@ -93,9 +101,9 @@ The grid is bounded to 120 rows and 16 columns. CSV export contains calculated v
 
 ## Privacy and compatibility
 
-There is no app account, analytics, remote AI or external JavaScript dependency. CSVs and answers are processed in the browser. External document/reference links open only when selected and may require their own account access. The hosting provider may retain normal access logs.
+There is optional Supabase email/password sign-in for private cloud saves. The app has no analytics, remote AI or external JavaScript dependency. CSVs and answers are processed in the browser; your study snapshot is sent to your configured Supabase project when signed in. External document/reference links open only when selected and may require their own account access. The hosting provider may retain normal access logs.
 
-Existing progress uses the same `enterprise-studio-v1` browser storage key and version 1 backup format. The booklets field is additive. Export progress before moving between a local file, localhost and a deployed URL; those locations do not share storage.
+Existing progress uses the same `enterprise-studio-v1` browser storage key and version 1 backup format. The booklets field is additive. Export progress before moving between a local file, localhost and a deployed URL; those locations do not share local storage. A configured Supabase account can sync the signed-in account across those devices/origins.
 
 ## Check the project
 
