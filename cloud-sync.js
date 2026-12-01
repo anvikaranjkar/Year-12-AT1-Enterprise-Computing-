@@ -87,7 +87,27 @@
   async function sync(){
    if(!session||!key||problem)return;
    if(work){queued=true;return work;}const generation=epoch;
-   work=(async()=>{try{do{queued=false;if(!ready){await connect();if(ready&&cache?.dirty){queued=true;continue;}break;}if(cache?.dirty){await flush(generation);continue;}const info=await readRemote(false);stale(generation);if((info?.revision||0)!==(cache?.revision||0)){const remote=await readRemote();stale(generation);if(cache?.dirty){conflict(remote);return;}if(!remote){conflict(null);return;}if(bridge?.canApplyRemote?.()===false){remotePending=remote;emit('update-waiting','A cloud update is ready. Open Account & sync to load it.');return;}adopt(remote);}}while(queued&&ready&&!problem);}catch(e){staleOrError(e,generation);}})().finally(()=>{if(generation===epoch)work=null;});return work;
+   work=(async()=>{try{do{
+    queued=false;
+    if(!ready){await connect();if(ready&&cache?.dirty){queued=true;continue;}break;}
+    if(cache?.dirty){await flush(generation);continue;}
+    const info=await readRemote(false);stale(generation);
+    // Edits can arrive while the revision request is in flight. Save them before
+    // reporting success, even when the server revision has not changed.
+    if(cache?.dirty){queued=true;continue;}
+    if((info?.revision||0)!==(cache?.revision||0)){
+     const remote=await readRemote();stale(generation);
+     if(cache?.dirty){conflict(remote);return;}
+     if(!remote){conflict(null);return;}
+     if(bridge?.canApplyRemote?.()===false){remotePending=remote;emit('update-waiting','A cloud update is ready. Open Account & sync to load it.');return;}
+     adopt(remote);
+    }else if(info&&cache){
+     // A verified unchanged copy is synced too. Clear stale setup/retry/offline
+     // messages without sending another write or advancing the saved timestamp.
+     lastSyncedAt=info.updated_at||cache.syncedAt||lastSyncedAt;
+     emit(remotePending?'update-waiting':'synced',remotePending?'A cloud update is ready. Open Account & sync to load it.':'Saved to Supabase.');
+    }
+   }while(queued&&ready&&!problem);}catch(e){staleOrError(e,generation);}})().finally(()=>{if(generation===epoch)work=null;});return work;
   }
   async function activate(next){resetWork();session=next;owner=next.user.id;put(PREFIX+'session',next);cache=readCache(owner);apply(localState());await sync();}
   async function signIn(email,password){const generation=epoch;const data=await raw('/auth/v1/token?grant_type=password',{method:'POST',body:{email:email.trim(),password}});stale(generation);await activate(sessionFrom(data));}
@@ -101,7 +121,7 @@
   async function signOut(){const previous=session;resetWork();session=null;owner=null;cache=null;storage.removeItem(PREFIX+'session');apply(guest());emit(key?'local':'setup','Signed out. Your account’s device copy is kept for the next sign-in.');if(previous){try{await raw('/auth/v1/logout?scope=local',{method:'POST',token:previous.access_token});}catch{}}}
   async function receiveAuthLink(hash){const p=new URLSearchParams(hash.replace(/^#/,''));if(p.get('error_description')){emit('auth-error',p.get('error_description'));return;}if(!p.get('access_token')||!p.get('refresh_token'))return;const generation=epoch,token=p.get('access_token'),user=await raw('/auth/v1/user',{token});stale(generation);const pending=read(PREFIX+'pending-signup');if(!pending||pending.email!==String(user.email||'').toLowerCase()||now()-pending.at>86400000){emit('confirm-email','Email confirmed. Sign in here with your own email and password.');return;}storage.removeItem(PREFIX+'pending-signup');await activate(sessionFrom({access_token:token,refresh_token:p.get('refresh_token'),expires_in:Number(p.get('expires_in'))||3600,user}));}
   async function externalSessionChanged(){const latest=diskSession();if((latest?.user.id||null)===owner){session=latest;return;}resetWork();session=latest;owner=latest?.user.id||null;cache=owner?readCache(owner):null;apply(localState());emit(owner?'connecting':'local',owner?'Account changed in another tab. Reconnecting…':'Signed out in another tab.');if(owner)await sync();}
-  function configureKey(value){key=publicKey(value);put(PREFIX+'public-key',key);emit(session?'connecting':'local',session?'Project key saved. Retry sync to connect.':'Project key saved. Sign in to sync.');}
+  function configureKey(value){key=publicKey(value);put(PREFIX+'public-key',key);if(problem){emit('conflict','Both copies are kept. Choose which copy to use in Account & sync.');return;}emit(session?'connecting':'local',session?'Project key saved. Retry sync to connect.':'Project key saved. Sign in to sync.');}
   function init(callbacks){bridge=callbacks;if(callbacks.emptyState)factory=callbacks.emptyState;if(session&&key)sync().catch(()=>{});else emit(key?'local':'setup',key?'Saved on this device. Sign in to sync.':'Saved on this device. Add the publishable key to enable syncing.');}
   function subscribe(fn){listeners.add(fn);fn(snapshot());return ()=>listeners.delete(fn);}
   function exportCopy(which='device'){if(which==='cloud')return problem?.remote?.payload||remotePending?.payload||null;if(which==='guest')return guest();return clone(problem?.device||cache?.payload||guest());}

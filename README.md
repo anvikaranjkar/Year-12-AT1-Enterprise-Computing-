@@ -1,4 +1,4 @@
-# Enterprise Study Studio 3.0.0
+# Enterprise Study Studio 3.0.1
 
 A Year 12 Enterprise Computing study website for HSC 2027. This lightweight package retains every interactive study feature while keeping large source documents outside the Git upload.
 
@@ -17,9 +17,11 @@ This package is prepared for deployment. It has not been pushed to your GitHub r
 
 ## Supabase cloud saving
 
+Version 3.0.1 fixes a stale “Project key saved. Retry sync” or offline status after a successful check with no new edits. It also saves edits made during a connection check before showing the cloud-saved status, preserves conflict choices when a key is saved again, and clearly indicates when a public key is already configured. Existing progress and the database schema remain compatible.
+
 This version supports project `scdcscznhoxgotrwzhln`. Open **SUPABASE-SETUP.md** for the full instructions. Run **supabase-setup.sql**, add your **publishable key** to **supabase-config.js**, enable Email Auth and set the production Site URL/Redirect URL, then deploy and sign in through **Account & sync**.
 
-The key is deliberately blank because only the project ID was provided. You can alternatively paste the public key into Account & sync on each browser. This integration has not been connected to the live database from this workspace.
+This maintenance package preserves the public project key from your deployed Enterprise website. The setup panel confirms when the key is configured, so an empty replacement input does not mean that the saved key is missing. No database password, secret key or sign-in session is included. Private cloud reads and saves still require signing into your study account.
 
 Existing offline work stays available. On the first sign-in to an account with no saved cloud row, choose whether to upload the device copy or start fresh. Notes, drafts, categories, booklets, highlights, spreadsheet work, responses and progress are included. Separate account caches, version-checked writes and explicit conflict choices protect against silent replacement by an older device. Sign-in tokens/passwords are not part of exported progress backups.
 

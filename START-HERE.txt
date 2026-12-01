@@ -1,4 +1,4 @@
-ENTERPRISE STUDY STUDIO 3.0.0
+ENTERPRISE STUDY STUDIO 3.0.1
 
 This is the small upload package with highlighting and saved booklets.
 All included files are under 100 KB. Large original PDFs/screenshots open
@@ -46,8 +46,8 @@ log is in Notebook > Mistake log.
 SUPABASE CLOUD SAVING
 Your project ID is set to scdcscznhoxgotrwzhln. To enable cloud saves:
 1. Run supabase-setup.sql in your Supabase SQL Editor.
-2. Paste your publishable key into supabase-config.js.
+2. Your deployed public key is already included in supabase-config.js.
 3. Enable Email Auth and set the production Site URL / Redirect URL.
 4. Deploy, open Account & sync, sign in and choose your starting copy.
 Read SUPABASE-SETUP.md for complete instructions. Offline study still works.
-The live project has not been connected from this workspace.
+A private signed-in cloud save has not been performed from this workspace.

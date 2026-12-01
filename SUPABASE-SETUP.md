@@ -17,6 +17,8 @@ Optionally run **supabase-verify.sql** afterwards to check that the expected tab
 
 ## 2. Add your publishable key
 
+The 3.0.1 maintenance package already includes the public project key configured on your deployed Enterprise website. Replace it only if you rotate that key or deliberately change configuration.
+
 In your project's **Connect** dialog or **Settings → API Keys**, copy the **publishable key**, beginning `sb_publishable_`.
 
 Open **supabase-config.js** and paste it between the empty quotes:
@@ -57,7 +59,7 @@ Open **Account & sync**, create your study account, confirm the email if request
 
 - If there is no cloud record yet, choose **Use this device's progress** to upload the available local copy, or **Start this account fresh**.
 - If the account already has cloud progress, it loads that account's copy. Your earlier offline work remains separately available through **Export previous offline progress**.
-- Wait for **Saved to Supabase** before moving to another device. Sign in there with the same email.
+- Wait for **Saved to Supabase** before moving to another device. The key input becomes empty after saving; the setup panel separately confirms whether the public key is configured. Sign in there with the same email.
 
 To restore an old backup into your signed-in account, use the existing Resources restore control. The confirmation explains that the restored progress will also be sent to Supabase.
 
@@ -85,7 +87,7 @@ Keep progress exports as an additional backup. Browser storage can be cleared or
 4. Turn the network off, make another note, reconnect, and confirm it uploads.
 5. For an isolation check, use a second test account: it should not display or retrieve the first account's private notes.
 
-Automated tests in this ZIP simulate the Auth and Data API, including offline recovery, token refresh, pending writes, concurrent devices, account changes and copy conflicts. Live project access and live RLS execution cannot be verified from a project ID alone; add the real public key and run the SQL before expecting cloud saves.
+Automated tests in this ZIP simulate the Auth and Data API, including offline recovery, token refresh, pending writes, concurrent devices, account changes and copy conflicts. A successful public Auth settings check does not verify private table access. Test a signed-in save and a second-device load to verify your actual account and RLS configuration.
 
 ## Official references
 
