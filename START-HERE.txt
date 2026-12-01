@@ -1,4 +1,4 @@
-ENTERPRISE STUDY STUDIO 3.0.1
+ENTERPRISE STUDY STUDIO 3.1.0
 
 This is the small upload package with highlighting and saved booklets.
 All included files are under 100 KB. Large original PDFs/screenshots open
@@ -51,3 +51,11 @@ Your project ID is set to scdcscznhoxgotrwzhln. To enable cloud saves:
 4. Deploy, open Account & sync, sign in and choose your starting copy.
 Read SUPABASE-SETUP.md for complete instructions. Offline study still works.
 A private signed-in cloud save has not been performed from this workspace.
+
+IMPORT PROGRESS AND CHECK SYNC
+Open Account & sync > Import your progress. Choose your exported JSON,
+review the preview and confirm replacement. The copy from before the
+latest import stays available to export. Signed-in imports sync when
+connected; conflicting cloud changes still require your choice.
+Last cloud save means the last server write. Last checked with Supabase
+shows the latest successful check. Pending uploads are shown separately.

@@ -1,4 +1,4 @@
-# Enterprise Study Studio 3.0.1
+# Enterprise Study Studio 3.1.0
 
 A Year 12 Enterprise Computing study website for HSC 2027. This lightweight package retains every interactive study feature while keeping large source documents outside the Git upload.
 
@@ -17,7 +17,9 @@ This package is prepared for deployment. It has not been pushed to your GitHub r
 
 ## Supabase cloud saving
 
-Version 3.0.1 fixes a stale “Project key saved. Retry sync” or offline status after a successful check with no new edits. It also saves edits made during a connection check before showing the cloud-saved status, preserves conflict choices when a key is saved again, and clearly indicates when a public key is already configured. Existing progress and the database schema remain compatible.
+Version 3.1.0 adds a visible progress importer to Account & sync. Select a JSON backup, review the note/booklet/task counts, then confirm replacement. The app retains an exportable copy from before the latest import and checks signed-in imports against the current cloud revision. Resources & setup → Import progress uses the same importer.
+
+The status card separates **Last cloud save** (the server write time) from **Last checked with Supabase** (the latest successful connection/data check). Unchanged checks update only the second time. An explicit indicator shows whether local changes are waiting to upload. The previous retry/offline display fix remains included.
 
 This version supports project `scdcscznhoxgotrwzhln`. Open **SUPABASE-SETUP.md** for the full instructions. Run **supabase-setup.sql**, add your **publishable key** to **supabase-config.js**, enable Email Auth and set the production Site URL/Redirect URL, then deploy and sign in through **Account & sync**.
 

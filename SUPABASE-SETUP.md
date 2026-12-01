@@ -17,7 +17,7 @@ Optionally run **supabase-verify.sql** afterwards to check that the expected tab
 
 ## 2. Add your publishable key
 
-The 3.0.1 maintenance package already includes the public project key configured on your deployed Enterprise website. Replace it only if you rotate that key or deliberately change configuration.
+The 3.1.0 package already includes the public project key configured on your deployed Enterprise website. Replace it only if you rotate that key or deliberately change configuration.
 
 In your project's **Connect** dialog or **Settings → API Keys**, copy the **publishable key**, beginning `sb_publishable_`.
 
@@ -61,7 +61,9 @@ Open **Account & sync**, create your study account, confirm the email if request
 - If the account already has cloud progress, it loads that account's copy. Your earlier offline work remains separately available through **Export previous offline progress**.
 - Wait for **Saved to Supabase** before moving to another device. The key input becomes empty after saving; the setup panel separately confirms whether the public key is configured. Sign in there with the same email.
 
-To restore an old backup into your signed-in account, use the existing Resources restore control. The confirmation explains that the restored progress will also be sent to Supabase.
+To restore an old backup into your signed-in account, open **Account & sync → Import your progress**. Choose your Enterprise-Progress JSON file, review the preview and confirm the destination account. Import replaces the current workspace; it does not merge copies. The app keeps an exportable copy from before the latest import. **Resources & setup → Import progress** uses the same import process. Signed-in imports upload when connected, and a newer conflicting cloud revision still requires a copy choice.
+
+**Last cloud save** is the time study data was actually written to the server. **Last checked with Supabase** is the latest successful check during this browser session. Checking unchanged work updates the check time without inventing a new save time. Pending local changes are shown explicitly. Failed requests do not advance the successful-check time.
 
 ## What is saved
 
