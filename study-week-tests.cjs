@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
 global.window=global;
-for(const f of ['study-week','content-notes','practice-content','learning-data','lab-curriculum','booklet-lab','booklet-data','statistics-practice','exam-focus','cheat-sheet-data','exam-coach-data','justification-mock'])require('./'+f+'.js');
+for(const f of ['assessment-scope','study-week','content-notes','practice-content','learning-data','lab-curriculum','booklet-lab','booklet-data','statistics-practice','exam-focus','cheat-sheet-data','exam-coach-data','justification-mock','part-b-practice-data','final-exam-data','final-practical-data'])require('./'+f+'.js');
 const W=StudyWeek;
 assert.equal(W.days.length,7);assert.equal(STUDY_PLAN.length,7);
 assert.equal(W.START_DATE,'2026-11-28');assert.equal(W.addDays(W.START_DATE,6),'2026-12-04');
@@ -27,8 +27,8 @@ assert.equal(W.summary(p).remaining,600);
 const carry=W.carryOver(p,'2026-11-30');assert(carry.every(x=>x.day.id==='d2'));assert.equal(carry.reduce((n,x)=>n+x.task.minutes,0),120);
 const restored=JSON.parse(JSON.stringify(state));assert.equal(W.ensure(restored),false);assert.deepEqual(restored.studyWeek.checks,p.checks,'New task checks survive backup and restore');
 for(const key of keys)p.checks[key]=true;assert.equal(W.summary(p).allDone,7);assert.equal(W.summary(p).enterpriseDone,7);assert.equal(W.summary(p).remaining,0);assert.equal(W.focusIndex(p,'2026-12-04'),-1);
-assert.equal(W.days.filter(d=>d.mock).length,2);for(const d of W.days.filter(d=>d.mock)){const m=MOCKS.find(m=>m.id===d.mock);assert(m,d.mock);assert(d.enterprise.some(t=>t.minutes===80),'Do not shrink a full mock to fit the week');for(const section of ['A','B'])assert.equal(m.questions.filter(q=>q.section===section).reduce((n,q)=>n+q.marks,0),section==='A'?24:16);}
-const noteIds=new Set(W.days.flatMap(d=>d.notes));assert.equal(noteIds.size,25);for(const id of noteIds)assert(COURSE_NOTES.some(n=>n.id===id),'Missing teaching note: '+id);
+assert.equal(W.days.filter(d=>d.mock).length,2);for(const d of W.days.filter(d=>d.mock)){const m=FinalExam.mocks.find(m=>m.id===d.mock);assert(m,d.mock);assert(d.enterprise.some(t=>t.minutes===80),'Do not shrink a full mock to fit the week');for(const section of ['A','B'])assert.equal(m.questions.filter(q=>q.section===section).reduce((n,q)=>n+q.marks,0),section==='A'?24:16);}
+const noteIds=new Set(W.days.flatMap(d=>d.notes));assert(noteIds.size<COURSE_NOTES.length,'The timetable must not assign the entire course library');assert([...noteIds].every(id=>AssessmentScope.noteKind(id)!=='broader'),'Wider standalone theory must not be mandatory timetable reading');for(const id of noteIds)assert(COURSE_NOTES.some(n=>n.id===id),'Missing teaching note: '+id);
 assert(LAB_PACKS.some(p=>p.id==='statistics'));assert.equal(W.deadlineWarning(p,'2026-12-07').length,0);assert(W.deadlineWarning(p,'2026-12-02')[0].startsWith('Enterprise'));
 const txt=W.exportText(p,'2026-12-07');assert(txt.includes('4 Dec 2026'));assert(!/Economics|English/.test(txt));assert(txt.includes('[x] 80 min'));
 const html=fs.readFileSync('index.html','utf8');assert(html.indexOf('study-week.js')<html.indexOf('learning-data.js'),'Load the planner before its data compatibility alias');
@@ -41,4 +41,4 @@ W.render(root,{state:{...state,examDate:'2026-12-07'},save(){},toast(){},esc:x=>
 assert(!/Economics|English|THREE SUBJECTS|Study first/.test(root.innerHTML));assert(!elements.has('week-first'));assert(!elements.has('week-english-date'));assert(!elements.has('week-economics-date'));assert(root.innerHTML.includes('11h 30m'));assert(root.innerHTML.includes('Your seven-day Enterprise plan.'));
 assert(!/Economics|English|THREE SUBJECTS/.test(app));
 for(const file of ['README.md','START-HERE.txt','UPLOAD-INSTRUCTIONS.txt'])assert(!/Economics|English|THREE SUBJECTS/.test(fs.readFileSync(file,'utf8')),file);
-console.log('Enterprise-only plan: seven dates, 690-minute workload, full mocks, all note links, preserved task completions, removed subject controls/exports, backup retention and template bindings passed.');
+console.log('Enterprise-only plan: seven dates, 690-minute workload, full mocks, selected assessment note links, preserved task completions, removed subject controls/exports, backup retention and template bindings passed.');

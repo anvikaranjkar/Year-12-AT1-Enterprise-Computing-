@@ -1,25 +1,9 @@
-USE ENTERPRISE-WEB-UPLOAD
+ENTERPRISE STUDY STUDIO 4.0.0
 
-On your Mac the new lightweight project is:
-Documents > ChatGPT > Enterprise computing > Enterprise-Web-Upload
+Extract this ZIP and upload the files INSIDE it to your GitHub repository root, including resources. Do not upload the ZIP file itself. In Vercel use Other, an empty build command and the root output directory.
 
-Use this folder for repository commits. It starts with a fresh local Git
-history and contains no large PDFs, screenshot PNGs or nested ZIPs.
-All included files are under 100 KB.
+Start with Part A essentials and Part B practice. This version includes focused notes, six new dashboard sets, 18 drills, three focused full mocks and the unchanged supplied workbooks. Older broad material is archived with your saved progress.
 
-For GitHub browser uploads, create an empty repository, then drag the
-CONTENTS of Enterprise-Web-Upload into Add file > Upload files. Include
-resources and all script/style files. index.html must be at the root.
+Keep the same deployment origin. Export a progress backup before updating; use Account & sync for import, export and Supabase status.
 
-Do not upload the ZIP itself. Do not select the older DEPLOY-THIS-FOLDER,
-Latest-Enterprise-Study or the parent Enterprise computing folder.
-Those full offline copies still contain the large source documents.
-
-In Vercel: import the new GitHub repository, Framework Other, Build Command
-empty, Output Directory . if required. For optional cloud saving, follow SUPABASE-SETUP.md and use only a public publishable key in the browser configuration.
-
-SEVEN-DAY ENTERPRISE PLAN
-Open Seven-day plan: 28 November to 4 December 2026.
-Study Enterprise for 90–120 minutes a day, with daily tasks, workbook
-links and two full mocks. Completed Enterprise tasks and saved booklets
-remain compatible.
+See README.md and SUPABASE-SETUP.md for the full instructions.

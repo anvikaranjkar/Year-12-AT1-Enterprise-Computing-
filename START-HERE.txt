@@ -1,61 +1,9 @@
-ENTERPRISE STUDY STUDIO 3.1.0
+ENTERPRISE STUDY STUDIO 4.0.0
 
-This is the small upload package with highlighting and saved booklets.
-All included files are under 100 KB. Large original PDFs/screenshots open
-through source links in your ChatGPT account. The interactive study app,
-notes, quizzes, four mocks and seven spreadsheet workbooks are included.
+Extract this ZIP and upload the files INSIDE it to your GitHub repository root, including resources. Do not upload the ZIP file itself. In Vercel use Other, an empty build command and the root output directory.
 
-TO STUDY
-Extract the ZIP, then open index.html inside the extracted folder.
-Read README.md if your browser needs a local server to save progress.
+Start with Part A essentials and Part B practice. This version includes focused notes, six new dashboard sets, 18 drills, three focused full mocks and the unchanged supplied workbooks. Older broad material is archived with your saved progress.
 
-TO UPLOAD
-1. Use a new empty GitHub repository for this lightweight version.
-2. Choose Add file > Upload files.
-3. Drag all FILES and the resources FOLDER from this package into GitHub.
-4. index.html must appear at the repository root.
-5. Do not upload the ZIP itself or the larger parent project folder.
-6. In Vercel import the repository. Choose Other. Leave Build Command
-   empty. Use . as Output Directory if an override is required.
+Keep the same deployment origin. Export a progress backup before updating; use Account & sync for import, export and Supabase status.
 
-HIGHLIGHTING AND BOOKLETS
-Open Learn & revise, the cheat sheet or a graph guide. Select text,
-choose a highlight colour and destination, then press Save highlight.
-Save whole note keeps a complete text copy. Open Booklets in the sidebar
-to create collections, annotate, search, move items, export and print.
-
-Before changing your study URL, use Resources > Export progress backup.
-Highlights and booklets are included in that backup. They save on this
-device first and sync across devices after Supabase setup and sign-in.
-Keep progress exports as an extra backup.
-
-The site is prepared for deployment, not already deployed to your account.
-
-SEVEN-DAY ENTERPRISE PLAN
-Open Seven-day plan: 28 November to 4 December 2026.
-Study Enterprise for 90–120 minutes a day, with daily tasks, workbook
-links and two full mocks. Completed Enterprise tasks and saved booklets
-remain compatible.
-
-PERSONAL NOTEBOOK
-Open Notebook > My notes to write your own notes. Choose General, a
-specific Enterprise topic, or Important points to remember. Drafts and
-saved notes are included in your progress backup. Your existing mistake
-log is in Notebook > Mistake log.
-
-SUPABASE CLOUD SAVING
-Your project ID is set to scdcscznhoxgotrwzhln. To enable cloud saves:
-1. Run supabase-setup.sql in your Supabase SQL Editor.
-2. Your deployed public key is already included in supabase-config.js.
-3. Enable Email Auth and set the production Site URL / Redirect URL.
-4. Deploy, open Account & sync, sign in and choose your starting copy.
-Read SUPABASE-SETUP.md for complete instructions. Offline study still works.
-A private signed-in cloud save has not been performed from this workspace.
-
-IMPORT PROGRESS AND CHECK SYNC
-Open Account & sync > Import your progress. Choose your exported JSON,
-review the preview and confirm replacement. The copy from before the
-latest import stays available to export. Signed-in imports sync when
-connected; conflicting cloud changes still require your choice.
-Last cloud save means the last server write. Last checked with Supabase
-shows the latest successful check. Pending uploads are shown separately.
+See README.md and SUPABASE-SETUP.md for the full instructions.
