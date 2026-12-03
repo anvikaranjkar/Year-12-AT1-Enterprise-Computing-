@@ -3,6 +3,7 @@
 window.renderLab=function(root,ctx){
 const {state,save,toast,esc,download}=ctx,T=LabTools,L=SheetEngine.letters,P=SheetEngine.refParts,E=esc;
 const lab=state.lab ||= {};lab.completed ||= {};lab.help ||= {};lab.books ||= {};lab.cursor ||= {};lab.packId ||= 'dispatch';lab.mode ||= 'guided';lab.studyScope ||= 'assessment';lab.tool ||= 'home';lab.version=2;AssessmentScope.ensureLabFocus(lab);if(lab.studyScope!=='all'&&['insights','model'].includes(lab.tool))lab.tool='home';
+if(lab.challengePack&&T.refreshChallengeInstructions(lab.challengePack))save();
 const packs=()=>[...LAB_PACKS,...(lab.challengePack?[lab.challengePack]:[])];let pack=packs().find(p=>p.id===lab.packId)||LAB_PACKS[0];lab.packId=pack.id;if(lab.studyScope!=='all'&&!AssessmentScope.entries(pack).length)lab.studyScope='all';
 const lessonEntries=()=>AssessmentScope.entries(pack,lab.studyScope==='all');
 if(!lab.books[pack.id]){lab.books[pack.id]=T.createBook(pack);if(pack.id==='dispatch'&&lab.cells&&!lab.migrated){lab.books[pack.id].sheets[lab.books[pack.id].activeSheet]={...lab.cells};lab.migrated=true;}}

@@ -1,4 +1,4 @@
-ENTERPRISE STUDY STUDIO 4.0.0
+ENTERPRISE STUDY STUDIO 4.0.1
 
 Extract this ZIP and upload the files INSIDE it to your GitHub repository root, including resources. Do not upload the ZIP file itself. In Vercel use Other, an empty build command and the root output directory.
 

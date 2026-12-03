@@ -37,4 +37,21 @@ const before=structuredClone(state),w=FinalExamView.stateFor(state),a=FinalExamV
 const migrated={...structuredClone(state),studyWeek:{id:StudyWeek.ID,startDate:'2026-11-29',scope:'enterprise',checks:{'d6:enterprise:systems':true,'d6:enterprise:responsibility':true,'d5:enterprise:mock':true,'d1:enterprise:scope':true}}};StudyWeek.ensure(migrated);assert(migrated.studyWeek.referenceChecks['d6:enterprise:systems']);assert(migrated.studyWeek.referenceChecks['d5:enterprise:mock']);assert(!migrated.studyWeek.checks['d5:enterprise:focused-mock']);assert.equal(migrated.studyWeek.checks['d1:enterprise:scope'],true);assert.equal(StudyWeek.ensure(migrated),false);
 assert(StudyWeek.days.flatMap(d=>d.notes).every(id=>F.notes.some(n=>n.id===id)));for(const d of StudyWeek.days.filter(d=>d.mock))assert(F.mocks.some(m=>m.id===d.mock));
 const html=fs.readFileSync('index.html','utf8');for(const name of ['part-b-practice-data.js','final-exam-data.js','final-practical-data.js','final-exam-view.js'])assert(html.indexOf(name)<html.indexOf('app.js'));assert(fs.statSync('resources/part-a-companion.xlsx').size===12041);assert(fs.statSync('resources/formula-mastery-six-scenarios.xlsx').size===16349);
+// The reported seeded cap exercise must state all its rules and upgrade saved wording without touching work.
+const reportedChallenge=T.challenge(992030057),capLesson=reportedChallenge.lessons[7];
+assert.equal(reportedChallenge.rows[0][4],3);assert.equal(capLesson.value,18);
+for(const text of ['FIRST order','C101','row 2','E2','$6 per hour','$32','no extra fee','K32'])assert(capLesson.task.includes(text),text+' must be visible in the question');
+const capBook=T.createBook(reportedChallenge),capEngine=new SheetEngine(capBook.sheets.Challenge,{sheets:capBook.sheets,activeSheet:'Challenge'});
+capEngine.set('K32','=MIN(E2*6,32)');assert.equal(capEngine.get('K32'),18);assert(T.checkFormula(capEngine,capLesson).ok);
+capEngine.set('K32','=MIN(E3*6,32)');assert(!T.checkFormula(capEngine,capLesson).ok,'A different record must not pass');
+const cachedChallenge=T.clone(reportedChallenge);delete cachedChallenge.instructionVersion;
+for(const l of cachedChallenge.lessons){l.task=l.title+'. Put your formula in '+l.cell+'.';l.hint='';l.why='Check the requested output, field, range, units and criterion.';}
+const preserve=p=>({rows:p.rows,headers:p.headers,cells:p.cells,description:p.description,answers:p.lessons.map(l=>({id:l.id,cell:l.cell,solution:l.solution,value:l.value,required:l.required}))});
+const cachedBefore=JSON.stringify(preserve(cachedChallenge));capBook.sheets.Challenge.L40='My saved review note';
+const savedAttempt={challengePack:cachedChallenge,books:{challenge:capBook},challengeScore:7,challengeFinished:true,cursor:{challenge:7},completed:{'challenge-final-challenge-0':'independent'}};
+const workBefore=JSON.stringify({...savedAttempt,challengePack:null});
+assert(T.refreshChallengeInstructions(cachedChallenge));assert.equal(JSON.stringify(preserve(cachedChallenge)),cachedBefore);assert.equal(JSON.stringify({...savedAttempt,challengePack:null}),workBefore);
+assert(!T.refreshChallengeInstructions(cachedChallenge),'Repeated visits do not remigrate current wording');
+assert(cachedChallenge.lessons.every(l=>l.task.includes(l.cell)&&l.hint&&l.why));
+assert(fs.readFileSync('lab-view.js','utf8').includes('T.refreshChallengeInstructions(lab.challengePack)'), 'Saved challenges receive corrected wording');
 console.log('Final focused material: 7 reconciled dashboards, 18 drills, 22 terms, 23 in-app tasks, 3 focused mocks, caps/input recalculation, stable archived IDs and backup/sync-ready response history passed.');

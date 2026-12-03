@@ -16,6 +16,45 @@ function checkFormula(engine,lesson){const actual=engine.get(lesson.cell),raw=St
 // must not pass as a working data-dependent formula.
 const solution=String(lesson.solution).split(/("(?:[^"]|"")*")/g).filter((_,i)=>i%2===0).join('');const refs=[...solution.matchAll(/(?:(?:'((?:[^']|'')+)'|([A-Za-z_][A-Za-z_0-9 ]*))!)?(\$?[A-Z]{1,3}\$?\d+)(?::(\$?[A-Z]{1,3}\$?\d+))?/gi)];let probes=0;for(const m of refs){const sheet=(m[1]?.replace(/''/g,"'")||m[2]||name);if(!map[sheet])continue;const rs=range(m[3]+(m[4]?':'+m[4]:''));for(const ref of [...new Set(rs)]){if(!ref||ref===lesson.cell&&sheet===name||P(ref).row===1)continue;const old=map[sheet][ref];if(old==null||old===''||String(old).startsWith('='))continue;for(const replacement of [typeof old==='number'?old+101:'__changed_record__','']){const altered=clone(map);altered[sheet][ref]=replacement;const learner=new SheetEngine(altered[name],{sheets:altered,activeSheet:name});learner.hiddenRows=new Set(engine.hiddenRows);learner.set(lesson.cell,raw);const got=learner.get(lesson.cell);const oracleMap=clone(altered);const model=new SheetEngine(oracleMap[name],{sheets:oracleMap,activeSheet:name});model.hiddenRows=new Set(engine.hiddenRows);model.set(lesson.cell,lesson.solution);const want=model.get(lesson.cell);if(!/^#/.test(String(want))&&!equal(got,want))return{ok:false,reason:'The value matches today, but the formula does not respond correctly when a relevant record changes. Check your references and the full requested condition.'};if(++probes>=192)return{ok:true,value:actual};}}}return{ok:true,value:actual};}
 function checkFill(engine,lesson){const rule=lesson.rule?.fill;if(!rule)return{ok:true};const map=clone(engine.sheets),name=engine.sheetName,oracle=new SheetEngine(map[name],{sheets:map,activeSheet:name});oracle.set(rule.target,lesson.solution);oracle.fill(rule.target,rule.source);const sourceSolution=oracle.raw(rule.source),sourceCheck=checkFormula(engine,{...lesson,cell:rule.source,solution:sourceSolution});if(!sourceCheck.ok)return{ok:false,reason:'Repair the starting formula before filling. '+sourceCheck.reason};const copyMap=clone(engine.sheets),copy=new SheetEngine(copyMap[name],{sheets:copyMap,activeSheet:name});for(const ref of range(rule.source+':'+rule.target)){copy.fill(rule.source,ref);const expected=String(copy.raw(ref)).replace(/\s/g,'').toUpperCase(),actual=String(engine.raw(ref)).replace(/\s/g,'').toUpperCase();if(actual!==expected)return{ok:false,reason:'Check '+ref+': copied formulas must shift consistently from the source, with fixed references staying locked. Use Fill down or Fill right for the complete range.'};}return{ok:true};}
-function challenge(seed){let n=seed>>>0;const random=()=>{n=(1664525*n+1013904223)>>>0;return n/4294967296;},rows=Array.from({length:20},(_,i)=>['C'+(101+i),['North','South','West'][i%3],Math.floor(random()*10),20+Math.floor(random()*180),Math.floor(random()*12)]),north=rows.filter(r=>r[1]==='North');const tasks=[['Total revenue','=SUM(D2:D21)',rows.reduce((n,r)=>n+r[3],0),['SUM']],['North mean delay','=AVERAGEIF(B2:B21,"North",E2:E21)',north.reduce((n,r)=>n+r[4],0)/north.length,['AVERAGEIF']],['Recorded numeric units','=COUNT(C2:C21)',20,['COUNT']],['Present order IDs','=COUNTA(A2:A21)',20,['COUNTA']],['Units at least five','=COUNTIF(C2:C21,">=5")',rows.filter(r=>r[2]>=5).length,['COUNTIF']],['North revenue','=SUMIF(B2:B21,"North",D2:D21)',north.reduce((n,r)=>n+r[3],0),['SUMIF']],['Find C108 revenue','=VLOOKUP("C108",A2:E21,4,FALSE)',rows[7][3],['VLOOKUP']],['Capped delay credit','=MIN(E2*6,32)',Math.min(rows[0][4]*6,32),['MIN']]];return {id:'challenge',final:true,title:'Focused unseen challenge',description:'Fresh fictional data for the supplied core functions; seed '+seed+'.',activeSheet:'Challenge',headers:['OrderID','Branch','Units','Revenue','DelayHours','','','','','','Answers',''],rows,cells:{},lessons:tasks.map(([title,solution,value,required],i)=>({id:'final-challenge-'+i,title,topic:'Core unseen practice',kind:'formula',cell:'K'+(25+i),task:title+'. Put your formula in K'+(25+i)+'.',solution,value,required,why:'Check the requested output, field, range, units and criterion.',hint:''}))};}
-root.LabTools={range,bounds,parseCSV,csv,match,valid,makeSheet,createBook,format,equal,checkFormula,checkFill,challenge,clone};if(typeof module!=='undefined')module.exports=root.LabTools;
+function refreshChallengeInstructions(pack){
+ if(!pack?.final||pack.id!=='challenge'||!Array.isArray(pack.lessons))return false;
+ const details=[
+  ['Calculate total revenue for all 20 orders. Revenue is in column D, with records in rows 2–21.',
+   'Add all revenue values in D2:D21. Do not add the units or delay hours.',
+   'SUM adds D2:D21, which contains revenue for every order.'],
+  ['Calculate the mean delay hours for North orders only. Branch is in B2:B21 and DelayHours is in E2:E21. Include genuine zero-hour delays.',
+   'Match North in the branch range, then average the matching delay-hour values.',
+   'AVERAGEIF checks B2:B21 for North and averages the corresponding E2:E21 values. Zero-hour delays count in the mean.'],
+  ['Count numeric entries in Units, C2:C21. Count genuine zero values, but do not count text or empty cells.',
+   'Use the function that counts numeric cells, including zero.',
+   'COUNT counts numeric entries in C2:C21. A zero is numeric; a blank or text is not.'],
+  ['Count the non-empty order IDs in A2:A21. IDs such as C101 are text, so they must count.',
+   'Use the function that counts non-empty cells, including text IDs.',
+   'COUNTA counts the populated ID cells in A2:A21, including text. It counts records through their IDs, not total units.'],
+  ['Count orders with at least 5 units. Units are in C2:C21; include orders with exactly 5 units.',
+   'Count the Units range using an inclusive greater-than-or-equal-to condition.',
+   'COUNTIF checks C2:C21 against ">=5". At least includes the boundary value 5.'],
+  ['Calculate total revenue for North orders only. Branch is in B2:B21 and revenue is in D2:D21.',
+   'Match North in column B and add the corresponding revenue values in column D.',
+   'SUMIF uses B2:B21 as the criteria range, North as the criterion and D2:D21 as the sum range.'],
+  ['Retrieve revenue for order ID C108 using an exact lookup. IDs are in A2:A21 and revenue is in D2:D21; the lookup table is A2:E21.',
+   'Search for C108 in the first column of A2:E21 and return its revenue. Count the return index within that selected table.',
+   'VLOOKUP searches column A and returns the same record’s value from table column 4, which is revenue in D. FALSE requires an exact ID match.'],
+  ['Calculate the delay credit for the FIRST order, C101 in row 2. Its delay hours are in E2. The credit is $6 per hour, up to a maximum of $32 per order, with no extra fee. Calculate this one order only.',
+   'Multiply the first order’s delay hours in E2 by the $6 hourly rate, then choose the smaller of that amount and the $32 cap.',
+   'E2 supplies the first order’s delay hours. Multiply by 6 for the stated hourly rate. MIN compares that calculated amount with the stated $32 maximum and returns the smaller amount. E3 belongs to the next order. K32 is the answer destination, not a source of delay hours.']
+ ];
+ let changed=false;
+ for(const l of pack.lessons){
+  const match=/^final-challenge-([0-7])$/.exec(l.id||'');
+  if(!match)continue;
+  const [task,hint,why]=details[Number(match[1])];
+  for(const [key,value]of Object.entries({task:task+' Enter your formula in '+l.cell+'.',hint,why}))if(l[key]!==value){l[key]=value;changed=true;}
+ }
+ if(changed)pack.instructionVersion=2;
+ return changed;
+}
+function challenge(seed){let n=seed>>>0;const random=()=>{n=(1664525*n+1013904223)>>>0;return n/4294967296;},rows=Array.from({length:20},(_,i)=>['C'+(101+i),['North','South','West'][i%3],Math.floor(random()*10),20+Math.floor(random()*180),Math.floor(random()*12)]),north=rows.filter(r=>r[1]==='North');const tasks=[['Total revenue','=SUM(D2:D21)',rows.reduce((n,r)=>n+r[3],0),['SUM']],['North mean delay','=AVERAGEIF(B2:B21,"North",E2:E21)',north.reduce((n,r)=>n+r[4],0)/north.length,['AVERAGEIF']],['Recorded numeric units','=COUNT(C2:C21)',20,['COUNT']],['Present order IDs','=COUNTA(A2:A21)',20,['COUNTA']],['Units at least five','=COUNTIF(C2:C21,">=5")',rows.filter(r=>r[2]>=5).length,['COUNTIF']],['North revenue','=SUMIF(B2:B21,"North",D2:D21)',north.reduce((n,r)=>n+r[3],0),['SUMIF']],['Find C108 revenue','=VLOOKUP("C108",A2:E21,4,FALSE)',rows[7][3],['VLOOKUP']],['Capped delay credit','=MIN(E2*6,32)',Math.min(rows[0][4]*6,32),['MIN']]];const pack={id:'challenge',final:true,title:'Focused unseen challenge',description:'Fresh fictional data for the supplied core functions; seed '+seed+'.',activeSheet:'Challenge',headers:['OrderID','Branch','Units','Revenue','DelayHours','','','','','','Answers',''],rows,cells:{},lessons:tasks.map(([title,solution,value,required],i)=>({id:'final-challenge-'+i,title,topic:'Core unseen practice',kind:'formula',cell:'K'+(25+i),solution,value,required}))};refreshChallengeInstructions(pack);return pack;}
+
+root.LabTools={range,bounds,parseCSV,csv,match,valid,makeSheet,createBook,format,equal,checkFormula,checkFill,challenge,refreshChallengeInstructions,clone};if(typeof module!=='undefined')module.exports=root.LabTools;
 })(typeof window!=='undefined'?window:globalThis);
