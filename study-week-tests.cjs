@@ -32,7 +32,7 @@ const noteIds=new Set(W.days.flatMap(d=>d.notes));assert(noteIds.size<COURSE_NOT
 assert(LAB_PACKS.some(p=>p.id==='statistics'));assert.equal(W.deadlineWarning(p,'2026-12-07').length,0);assert(W.deadlineWarning(p,'2026-12-02')[0].startsWith('Enterprise'));
 const txt=W.exportText(p,'2026-12-07');assert(txt.includes('4 Dec 2026'));assert(!/Economics|English/.test(txt));assert(txt.includes('[x] 80 min'));
 const html=fs.readFileSync('index.html','utf8');assert(html.indexOf('study-week.js')<html.indexOf('learning-data.js'),'Load the planner before its data compatibility alias');
-const app=fs.readFileSync('app.js','utf8');assert(app.includes("['plan','◷','Seven-day plan']"));assert(!app.includes('18 days. One skill at a time.'));assert(app.includes("KEY='enterprise-studio-v1'"));
+const app=fs.readFileSync('app.js','utf8');assert(app.includes("['goals','◷','Study goals']"));assert(!app.includes("['plan','◷','Seven-day plan']"));assert(!app.includes('18 days. One skill at a time.'));assert(app.includes("KEY='enterprise-studio-v1'"));
 const previous={studyWeek:{id:W.ID,startDate:'2026-11-29',checks:{'d1:enterprise:scope':true,'d1:english:method':true,'d1:economics:scope':true},order:'english',englishDate:'2026-12-02',economicsDate:'2026-12-10'},savedBooklets:structuredClone(original.savedBooklets)};
 assert(W.ensure(previous));assert.equal(previous.studyWeek.startDate,'2026-11-29');assert.deepEqual(previous.studyWeek.checks,{'d1:enterprise:scope':true});assert.equal(previous.studyWeek.scope,'enterprise');for(const k of ['order','englishDate','economicsDate'])assert(!Object.hasOwn(previous.studyWeek,k));assert.deepEqual(previous.savedBooklets,original.savedBooklets);assert.equal(W.ensure(previous),false,'Migration is stable on reload');
 // Exercise the template and control binding without a browser dependency.
@@ -41,4 +41,4 @@ W.render(root,{state:{...state,examDate:'2026-12-07'},save(){},toast(){},esc:x=>
 assert(!/Economics|English|THREE SUBJECTS|Study first/.test(root.innerHTML));assert(!elements.has('week-first'));assert(!elements.has('week-english-date'));assert(!elements.has('week-economics-date'));assert(root.innerHTML.includes('11h 30m'));assert(root.innerHTML.includes('Your seven-day Enterprise plan.'));
 assert(!/Economics|English|THREE SUBJECTS/.test(app));
 for(const file of ['README.md','START-HERE.txt','UPLOAD-INSTRUCTIONS.txt'])assert(!/Economics|English|THREE SUBJECTS/.test(fs.readFileSync(file,'utf8')),file);
-console.log('Enterprise-only plan: seven dates, 690-minute workload, full mocks, selected assessment note links, preserved task completions, removed subject controls/exports, backup retention and template bindings passed.');
+console.log('Retained legacy plan compatibility: seven dates, 690-minute workload, full mocks, selected assessment note links, preserved task completions, removed subject controls/exports, backup retention and template bindings passed.');

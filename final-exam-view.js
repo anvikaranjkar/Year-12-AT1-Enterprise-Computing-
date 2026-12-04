@@ -25,7 +25,7 @@
  function downloadPaper(ctx,p,answers){ctx.download(p.id+'-part-b-'+(answers?'worked-answers':'practice')+'.html','<!doctype html><html lang="en"><meta charset="utf-8"><title>'+E(p.title)+'</title><style>'+printCSS+'</style><body>'+printable(p,answers)+'</body></html>','text/html');}
  function stop(){if(timer)clearInterval(timer);timer=null;}
  function renderPartB(root,ctx,tab='practice'){
-  stop();const {state,save,toast,download}=ctx,w=stateFor(state);const tabs=['practice','learn','metalanguage','drills'];if(!tabs.includes(tab)){if(D().papers.some(p=>p.id===tab))w.selected=tab;tab='practice';}
+  stop();const {state,save,toast,download}=ctx,w=stateFor(state);const tabs=['practice','learn','metalanguage','drills'];if(tab.startsWith('drill-')){const d=D().drills.find(d=>d.id===tab.slice(6));if(d){w.drillId=d.id;tab='drills';}}if(!tabs.includes(tab)){if(D().papers.some(p=>p.id===tab))w.selected=tab;tab='practice';}
   const p=D().papers.find(p=>p.id===w.selected)||D().papers[0],a=attempt(w,p.id);w.selected=p.id;
   if(a.deadline&&!a.finished&&Date.now()>=a.deadline){a.finished=true;a.timeExpired=true;save();}
   root.innerHTML=heading('PART B / EVIDENCE INTO JUDGEMENT','Read the figures. Answer the verb.','The supplied FreshChoice model plus six new dashboards. Practise specific numbers, correct units, precise metalanguage and justified decisions.')+'<nav class="b2-tabs" aria-label="Part B sections">'+[['practice','Dashboard papers'],['learn','Response notes'],['metalanguage','Metalanguage'],['drills','Short drills']].map(([id,title])=>'<a class="'+(tab===id?'active':'')+'" href="#part-b/'+id+'">'+title+'</a>').join('')+'</nav><div id="part-b-body"></div>';

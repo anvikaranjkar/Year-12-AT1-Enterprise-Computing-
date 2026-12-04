@@ -1,9 +1,11 @@
-ENTERPRISE STUDY STUDIO 4.0.1
+ENTERPRISE STUDY STUDIO 4.1.0
 
-Extract this ZIP and upload the files INSIDE it to your GitHub repository root, including resources. Do not upload the ZIP file itself. In Vercel use Other, an empty build command and the root output directory.
+Two goals replace the seven-day timetable: finish all current-assessment practice, then finish all focused notes. Open Study goals for counts, percentages, Remaining/Completed filters and individual checkboxes. Teacher workbook questions completed in Excel can be ticked manually. Existing site activity and learned notes appear automatically.
 
-Start with Part A essentials and Part B practice. This version includes focused notes, six new dashboard sets, 18 drills, three focused full mocks and the unchanged supplied workbooks. Older broad material is archived with your saved progress.
+Spreadsheet lab includes three focused unseen sets: Dispatch orders, Event bookings and Service adjustments. Each has 20 records and eight questions. Previous attempts keep their workbook cells and results for review.
 
-Keep the same deployment origin. Export a progress backup before updating; use Account & sync for import, export and Supabase status.
+Extract this ZIP and upload the files INSIDE it, including resources, to your GitHub repository root. Do not upload the ZIP itself. In Vercel select Other, leave the build command empty and use the root output directory. No build or installation is needed.
 
-See README.md and SUPABASE-SETUP.md for the full instructions.
+Keep the same deployment origin. Notes, highlights, booklets, practice work, imports and Supabase configuration are retained. Account & sync provides progress backups and imports. This ZIP has not been deployed to Vercel.
+
+See README.md and SUPABASE-SETUP.md for full instructions.
